@@ -1,15 +1,13 @@
 {
   "name": "forge2-tf",
   "version": "1.0.0",
-  "homepage": ".",
-  "proxy": "http://localhost:8000",
   "description": "Forge2-TF viewer client",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "npm run format && react-scripts --max_old_space_size=4096 build",
-    "test": "react-scripts test --ci --reporters=default --reporters=jest-junit --watchAll=false",
-    "eject": "react-scripts eject",
-    "format": "prettier --write \"src/**/*.{js,json,css,scss}\""
+    "start": "vite",
+    "build": "npm run format && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "format": "prettier --write \"src/**/*.{js,jsx,json,css,scss}\""
   },
   "author": "Alex Reynolds",
   "license": "ISC",
@@ -26,27 +24,18 @@
     "react-dom": "^16.14.0",
     "react-icons": "^2.2.7",
     "react-router-dom": "^5.2.0",
-    "react-scripts": "^5.0.1",
     "react-svg-spinner": "^1.0.1",
     "react-table": "^6.7.6"
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
     "prettier": "^2.7.1",
-    "sass": "^1.54.9"
+    "sass": "^1.54.9",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "d3-color": "1.4.1"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
   }
 }

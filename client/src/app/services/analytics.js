@@ -1,7 +1,7 @@
 // Google Analytics (GA4) helpers.
 //
-// gtag is bootstrapped in public/index.html ONLY when a real GA4 Measurement ID
-// (G-XXXXXXXXXX) is injected at build time via REACT_APP_GTAG. That value comes from
+// gtag is bootstrapped in index.html ONLY when a real GA4 Measurement ID
+// (G-XXXXXXXXXX) is injected at build time via VITE_GTAG. That value comes from
 // SSM (/analysistools/<tier>/forge2-tf/gtag) and is only set for prod, so analytics is
 // inert in dev/qa/stage and during local development. Every helper here is a no-op
 // unless that bootstrap ran, so call sites never need to know the environment.

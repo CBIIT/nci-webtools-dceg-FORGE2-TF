@@ -1,4 +1,5 @@
 import React from "react";
+import queryString from "query-string";
 // import Brand from './panels/brand';
 import Settings from "./panels/settings";
 import Viewer from "./panels/viewer";
@@ -26,7 +27,6 @@ export default class FORGE2TF extends React.Component {
       errorModal: AppConst.settings.defaults.errorModal,
     };
 
-    const queryString = require("query-string");
     const parsed = queryString.parse(location.search);
     if (parsed.array !== undefined) {
       var array = parsed.array;
