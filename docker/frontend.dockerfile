@@ -28,10 +28,10 @@ RUN npm ci
 COPY client /client/
 
 # GA4 Measurement ID, injected by the deploy pipeline from SSM (prod only).
-# Baked into the static build via CRA's %REACT_APP_GTAG% substitution; empty/unset
-# leaves analytics disabled (see client/public/index.html).
-ARG REACT_APP_GTAG
-ENV REACT_APP_GTAG=${REACT_APP_GTAG}
+# Baked into the static build via Vite's %VITE_GTAG% substitution; empty/unset
+# leaves analytics disabled (see client/index.html).
+ARG VITE_GTAG
+ENV VITE_GTAG=${VITE_GTAG}
 
 RUN npm run build
 
@@ -49,7 +49,7 @@ RUN dnf -y update \
 RUN chmod 700 /usr/bin/python3.9
 
 # Copy only the compiled static assets — build tooling never reaches the runtime image,
-# which removes every build-time npm CVE (rollup, webpack, babel, etc.) from the shipped image.
+# which removes every build-time npm CVE (vite, rolldown, sass, etc.) from the shipped image.
 COPY --from=build /client/build /var/www/html/forge2-tf
 RUN chmod -R a+rX /var/www/html/forge2-tf
 

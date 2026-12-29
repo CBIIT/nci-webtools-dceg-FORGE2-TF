@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
@@ -21,8 +21,8 @@
     <script src="https://assets.adobedtm.com/6a4249cd0a2c/785de09de161/launch-70d67a6a40a8.min.js" async></script>
     <!-- Google Analytics (GA4) -->
     <!--
-      The Measurement ID is injected at build time from REACT_APP_GTAG (CRA replaces
-      %REACT_APP_GTAG%). That value is sourced from SSM and only set for prod, so this
+      The Measurement ID is injected at build time from VITE_GTAG (Vite replaces the
+      placeholder below). That value is sourced from SSM and only set for prod, so this
       block self-disables in dev/qa/stage and local builds: it loads gtag.js and sends
       requests ONLY when a real GA4 ID (G-XXXXXXXXXX) is present. page_views are emitted
       by the SPA router (see app/services/analytics.js) to cover HashRouter route changes,
@@ -30,7 +30,7 @@
     -->
     <script>
       (function () {
-        var GA_ID = "%REACT_APP_GTAG%";
+        var GA_ID = "%VITE_GTAG%";
         if (!/^G-[A-Z0-9]+$/.test(GA_ID)) return;
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
@@ -48,6 +48,7 @@
   </head>
   <body>
     <div id="app"></div>
+    <script type="module" src="/src/index.jsx"></script>
     <!-- Polyfills for IE11 -->
     <script nomodule src="https://cdn.jsdelivr.net/combine/npm/babel-polyfill@6.26.0/dist/polyfill.min.js,npm/whatwg-fetch@3.0.0,npm/clipboard-polyfill@2.8.6,npm/canvas-toBlob@1.0.0"></script>
     <script>_satellite.pageBottom()</script>
